@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentimientos en Movimiento</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Dancing Script', cursive;
+        background: linear-gradient(120deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+        background-size: 400% 400%;
+        animation: gradientBG 20s ease infinite;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position:0% 50%;}
+        50% {background-position:100% 50%;}
+        100% {background-position:0% 50%;}
+    }
+
+    #content {
+        position: relative;
+        max-width: 800px;
+        margin: 80px auto;
+        text-align: center;
+        z-index: 2;
+    }
+
+    p {
+        font-size: 1.4rem;
+        line-height: 1.8;
+        opacity: 0;
+        animation: fadeIn 2s forwards;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fadeIn {
+        to {opacity:1;}
+    }
+
+    .floating-word {
+        position: absolute;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: rgba(255,255,255,0.8);
+        pointer-events: none;
+        user-select: none;
+        animation: floatWord linear infinite;
+    }
+
+    @keyframes floatWord {
+        0% {transform: translateY(100vh) rotate(0deg);}
+        100% {transform: translateY(-10vh) rotate(360deg);}
+    }
+
+    .heart {
+        font-size: 5rem;
+        margin-top: 40px;
+        animation: beat 1s infinite, pulse 2s infinite;
+    }
+
+    @keyframes beat {
+        0%,100% {transform: scale(1); color:#ff6f61;}
+        50% {transform: scale(1.5); color:#ff3b3b;}
+    }
+
+    @keyframes pulse {
+        0%,100% {text-shadow: 0 0 10px #ff6f61;}
+        50% {text-shadow: 0 0 25px #ff3b3b;}
+    }
+</style>
+</head>
+<body>
+<div id="content">
+    <p style="animation-delay:0s;">No quiero que la distancia nos aleje, ni que el miedo nos haga dudar.</p>
+    <p style="animation-delay:2s;">Solo quiero que sepas que te valoro y que cada día que pasa mi cariño crece.</p>
+    <p style="animation-delay:4s;">A veces siento miedo de perderte, pero sé que mis sentimientos son fuertes y sinceros.</p>
+    <p style="animation-delay:6s;">Extraño cada momento contigo, y aunque no siempre estemos juntos, llevo tus recuerdos en mi corazón.</p>
+    <p style="animation-delay:8s;">Eres mi inspiración, mi alegría y mi paz, y cada pensamiento hacia ti me llena de fuerza.</p>
+    <div class="heart">❤️</div>
+</div>
+
+<script>
+    // Palabras flotantes
+    const words = ["Amor", "TEAMO", "Solanch", "Admirarte", "Sueños", "Abrazos", "Recuerdos", "Latido"];
+    function createFloatingWord() {
+        const word = document.createElement('div');
+        word.className = 'floating-word';
+        word.textContent = words[Math.floor(Math.random() * words.length)];
+        word.style.left = Math.random() * 90 + 'vw';
+        word.style.fontSize = (Math.random() * 30 + 15) + 'px';
+        word.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        document.body.appendChild(word);
+        setTimeout(()=> word.remove(), 12000);
+    }
+    setInterval(createFloatingWord, 500);
+
+    // Aparición de párrafos secuencial
+    const paragraphs = document.querySelectorAll('p');
+    paragraphs.forEach((p, i) => {
+        setTimeout(()=>{p.style.opacity=1;}, i*2000);
+    });
+</script>
+</body>
+</html>

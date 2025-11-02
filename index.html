@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 빛 — Diario Infinito</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      transition: background 1.5s ease, color 1.5s ease;
+    }
+
+    body[data-momento="mañana"] {
+      background: linear-gradient(180deg, #f9f4ec, #e5d1b8);
+      color: #2e2b29;
+    }
+
+    body[data-momento="tarde"] {
+      background: linear-gradient(180deg, #f3d7b6, #e9b2a6);
+      color: #2e2b29;
+    }
+
+    body[data-momento="noche"] {
+      background: linear-gradient(180deg, #1e1b26, #3c2f3d);
+      color: #f4f0ec;
+    }
+
+    .diary {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      color: #4b3f36;
+    }
+
+    p {
+      font-size: 1.05em;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #7a6f67;
+      border-left: 3px solid #d9cec3;
+      padding-left: 15px;
+      margin: 25px 0;
+    }
+
+    button {
+      display: block;
+      background: #d9cec3;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 25px auto;
+    }
+
+    button:hover {
+      background: #c4b5a3;
+    }
+
+    /* Botón especial final */
+    .final-btn {
+      background: linear-gradient(135deg, #eac7b1, #d9b6c9);
+      color: #3a2d28;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3em;
+      padding: 14px 32px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .final-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* Botón “Sabes?” */
+    .sabebtn {
+      background: linear-gradient(135deg, #b5d8c7, #d9c3e1);
+      color: #2e2b29;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4em;
+      padding: 14px 36px;
+      border-radius: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sabebtn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .fade {
+      animation: fadeIn 1.2s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="diary fade" id="diario"></div>
+
+  <script>
+    const diario = document.getElementById("diario");
+
+    const entradas = [
+      {
+        titulo: "📖 Día 1 — “No es duda, es miedo”",
+        contenido: `
+Hoy volví a mirar tus fotos...  
+no por costumbre, sino porque en cada una siento algo que me calma y me rompe al mismo tiempo.  
+Es como si el alma se detuviera un instante, recordando todo lo que duele amar tanto a alguien que no puedes tener cerca.  
+
+No sé si alguna vez lo entendiste del todo —  
+no son dudas lo que tengo.  
+Es miedo.  
+Miedo a no ser suficiente,  
+a que mis palabras no te alcancen,  
+a que mis silencios te lastimen más de lo que quisiera.  
+
+“No dudo de ti, dudo de mí… de lo que puedo perder si no te tengo.”  
+
+A veces me quedo pensando en cómo sería todo si estuviéramos juntos,  
+sin distancia, sin pausas, sin esa sensación de vacío que deja la espera.  
+Pero incluso en la distancia, sigues siendo eso:  
+mi luz.  
+La que aparece incluso cuando el día parece no tener color.  
+
+No te imaginas cuánto duele quererte así.  
+Cuánto se siente el pecho cuando te pienso y sé que no puedo abrazarte.  
+Pero también —  
+cuánto me salva el simple hecho de saber que existes.  
+
+“A veces amar también es llorar en silencio… pero seguir amando igual.”  
+
+Mi solecito, no me malinterpretes…  
+no te alejo por dudar, te alejo porque a veces el miedo se disfraza de silencio.  
+Y aunque no lo diga,  
+te pienso. Te espero. Te amo.  
+Incluso cuando me duele hacerlo.  
+
+— Día 1, desde el rincón donde aún te sueño. ❤️‍🩹
+        `
+      },
+      {
+        titulo: "📖 Día 2 — “Te pienso, incluso en el silencio”",
+        contenido: `
+Hoy fue uno de esos días donde el mundo pesó un poco más de lo normal.  
+No sé si fue el cansancio o el eco de tus palabras que aún viven en mi cabeza.  
+A veces trato de no pensarte tanto… pero es inútil.  
+Estás en todo.  
+
+En la música que suena de fondo,  
+en el reflejo de una ventana empañada,  
+en ese cielo gris que parece entenderme sin decir nada.  
+
+“Te pienso aunque no quiera, aunque duela, aunque el tiempo no ayude.”  
+
+No sé si tú también sientes eso —  
+esa mezcla entre calma y dolor,  
+como si amar fuera una herida que aprendí a cuidar con cariño.  
+
+내 빛,  
+no sabes cuánto me gustaría que estuvieras aquí,  
+solo para quedarnos en silencio,  
+sin explicaciones, sin miedo.  
+
+Te juro que haría lo imposible por volver a ver tu sonrisa,  
+aunque sea solo un segundo.  
+
+— Día 2, en el rincón donde todavía espero tu luz. 🌙
+        `
+      },
+      {
+        titulo: "💌 Lo que siento — para ti",
+        contenido: `
+No es un poema.  
+Tampoco una carta.  
+Es solo mi forma torpe de decirte que eres lo más bonito que me pasó sin buscarlo.  
+
+Te pienso cuando amanece,  
+cuando el mundo calla,  
+cuando todo se detiene y solo queda el recuerdo de tu voz.  
+
+No sé si algún día leas esto,  
+pero si lo haces…  
+quiero que sepas que fuiste mi calma, mi historia más sincera,  
+y la razón por la que aprendí que el amor, incluso en la distancia,  
+puede seguir siendo infinito.  
+
+Gracias por existir, 내 빛.  
+🌷
+        `
+      }
+    ];
+
+    let indice = 0;
+
+    function mostrarEntrada() {
+      const entrada = entradas[indice];
+      const entradaHTML = document.createElement("div");
+      entradaHTML.classList.add("fade");
+      entradaHTML.innerHTML = `
+        <h1>${entrada.titulo}</h1>
+        <p>${entrada.contenido.trim()}</p>
+      `;
+      diario.appendChild(entradaHTML);
+
+      // Botón según posición
+      if (indice === 0) {
+        crearBoton("¿Quieres saber qué sigue?");
+      } else if (indice === 1) {
+        crearBoton("🌷 Lo que siento", true);
+      } else if (indice === 2) {
+        crearBotonSabes();
+      }
+    }
+
+    function crearBoton(texto, esFinal = false) {
+      const boton = document.createElement("button");
+      boton.textContent = texto;
+      if (esFinal) boton.classList.add("final-btn");
+
+      boton.addEventListener("click", () => {
+        boton.remove();
+        indice++;
+        mostrarEntrada();
+      });
+
+      diario.appendChild(boton);
+    }
+
+    // Nuevo botón que lleva a otro HTML
+    function crearBotonSabes() {
+      const boton = document.createElement("button");
+      boton.textContent = "✨ ¿Sabes?";
+      boton.classList.add("sabebtn");
+      boton.addEventListener("click", () => {
+        window.location.href = "sabes.html"; // 👉 redirige al siguiente HTML
+      });
+      diario.appendChild(boton);
+    }
+
+    // Fondo según hora
+    const hora = new Date().getHours();
+    if (hora < 12) document.body.dataset.momento = "mañana";
+    else if (hora < 19) document.body.dataset.momento = "tarde";
+    else document.body.dataset.momento = "noche";
+
+    mostrarEntrada();
+  </script>
+</body>
+</html>
